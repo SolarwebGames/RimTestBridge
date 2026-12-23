@@ -1,0 +1,16 @@
+<Project>
+  <!--
+    Shared defaults for every project in this repo. Override on the command line
+    (-p:RimWorldDir=... -p:HarmonyDir=...) or with environment variables of the same name.
+    Both paths must end with a trailing slash.
+  -->
+  <PropertyGroup>
+    <RimWorldDir Condition=" '$(RimWorldDir)' == '' ">D:\Steam\steamapps\common\RimWorld\</RimWorldDir>
+    <HarmonyDir Condition=" '$(HarmonyDir)' == '' ">D:\Steam\steamapps\workshop\content\294100\2009463077\1.7\Assemblies\</HarmonyDir>
+    <RimWorldVersion Condition=" '$(RimWorldVersion)' == '' ">1.7</RimWorldVersion>
+    <LangVersion>12.0</LangVersion>
+    <Nullable>enable</Nullable>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+  </PropertyGroup>
+</Project>

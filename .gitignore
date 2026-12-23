@@ -1,0 +1,6 @@
+bin/
+obj/
+.vs/
+*.user
+Mod/1.7/Assemblies/*
+!Mod/1.7/Assemblies/.gitkeep

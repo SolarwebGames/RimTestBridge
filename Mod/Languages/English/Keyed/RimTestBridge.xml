@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <SolarWeb_RimTestBridge_Enable>Enable test bridge (localhost WebSocket)</SolarWeb_RimTestBridge_Enable>
+  <SolarWeb_RimTestBridge_Enable_Desc>Starts a local-only WebSocket server on ws://127.0.0.1:{0}/ so automated test suites and dev tools can inspect and control the running game. It only binds to loopback.</SolarWeb_RimTestBridge_Enable_Desc>
+  <SolarWeb_RimTestBridge_Forced>Forced on by the -testbridge command-line argument.</SolarWeb_RimTestBridge_Forced>
+  <SolarWeb_RimTestBridge_Port>Port: </SolarWeb_RimTestBridge_Port>
+  <SolarWeb_RimTestBridge_Token>Access token (optional): </SolarWeb_RimTestBridge_Token>
+  <SolarWeb_RimTestBridge_Token_Desc>When set, clients must send this token (Authorization: Bearer, or ?token=) to connect. Clients read it from the RIMBRIDGE_TOKEN environment variable.</SolarWeb_RimTestBridge_Token_Desc>
+  <SolarWeb_RimTestBridge_AllowReflection>Allow reflection commands (reflect.*)</SolarWeb_RimTestBridge_AllowReflection>
+  <SolarWeb_RimTestBridge_AllowReflection_Desc>Lets clients read and write any field or property and call any method in the game by name. This is powerful and can corrupt a save. Only enable it for testing.</SolarWeb_RimTestBridge_AllowReflection_Desc>
+  <SolarWeb_RimTestBridge_FrameMaxFps>Max screenshot stream frames per second: {0}</SolarWeb_RimTestBridge_FrameMaxFps>
+  <SolarWeb_RimTestBridge_Status_Running>Running on ws://127.0.0.1:{0}/ ({1} client(s) connected)</SolarWeb_RimTestBridge_Status_Running>
+  <SolarWeb_RimTestBridge_Status_Stopped>Stopped</SolarWeb_RimTestBridge_Status_Stopped>
+  <SolarWeb_RimTestBridge_Status_Failed>Failed to start: {0}</SolarWeb_RimTestBridge_Status_Failed>
+</LanguageData>

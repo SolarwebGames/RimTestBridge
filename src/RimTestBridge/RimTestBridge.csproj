@@ -1,0 +1,69 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    In-game assembly for the RimTestBridge mod. RimWorld 1.7 runs on CoreCLR (net10.0) with
+    UnityStubs standing in for the old Unity assemblies, so this is 1.7-only.
+    RimWorldDir / HarmonyDir defaults live in Directory.Build.props.
+  -->
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <OutputType>Library</OutputType>
+    <RootNamespace>SolarWeb.RimTestBridge</RootNamespace>
+    <AssemblyName>SolarWeb.RimTestBridge</AssemblyName>
+    <TargetFramework>net10.0</TargetFramework>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>embedded</DebugType>
+    <WarningLevel>4</WarningLevel>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <ProduceReferenceAssembly>false</ProduceReferenceAssembly>
+    <ModRoot>$(MSBuildProjectDirectory)\..\..\Mod</ModRoot>
+  </PropertyGroup>
+
+  <!-- Debug deploys straight into the game so the mod is testable without a copy step. -->
+  <PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">
+    <Optimize>true</Optimize>
+    <OutputPath>$(RimWorldDir)Mods\RimTestBridge\$(RimWorldVersion)\Assemblies\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+  </PropertyGroup>
+
+  <!-- Release builds into Mod/, which already is the mod tree. -->
+  <PropertyGroup Condition=" '$(Configuration)' == 'Release' ">
+    <Optimize>true</Optimize>
+    <OutputPath>$(ModRoot)\$(RimWorldVersion)\Assemblies\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+  </PropertyGroup>
+
+  <!-- Mirror Mod/ (About, Languages) into the deployed folder; Assemblies is excluded both ways. robocopy exits 0-7 on success. -->
+  <PropertyGroup Condition="'$(OS)' == 'Windows_NT' And '$(Configuration)' == 'Debug'">
+    <PostBuildEvent>robocopy "$(ModRoot)" "$(OutputPath)..\.." /MIR /XD Assemblies /NFL /NDL /NJH /NJS /NP &amp; if %25ERRORLEVEL%25 LSS 8 exit /b 0</PostBuildEvent>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="Assembly-CSharp">
+      <HintPath>$(RimWorldDir)Assembly-CSharp.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityStubs">
+      <HintPath>$(RimWorldDir)UnityStubs.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Waylith">
+      <HintPath>$(RimWorldDir)Waylith.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>$(HarmonyDir)0Harmony.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+  </ItemGroup>
+
+  <Target Name="VerifyGameAssemblies" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('$(RimWorldDir)UnityStubs.dll')" Text="UnityStubs.dll not found under RimWorldDir '$(RimWorldDir)'. Set -p:RimWorldDir=&lt;game install path, trailing slash&gt;." />
+    <Error Condition="!Exists('$(HarmonyDir)0Harmony.dll')" Text="0Harmony.dll not found under HarmonyDir '$(HarmonyDir)'. Set -p:HarmonyDir=&lt;Harmony mod Assemblies path, trailing slash&gt;." />
+  </Target>
+
+  <ItemGroup>
+    <Compile Include="..\Shared\*.cs" Link="Shared\%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

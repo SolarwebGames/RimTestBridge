@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Fails: no such def. -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RimTestBridgeFixture_NoSuchDef"]/label</xpath>
+    <value><label>never applied</label></value>
+  </Operation>
+</Patch>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- ConfigErrors: no label; missing texture: the texPath does not exist. -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>RimTestBridgeFixture_BrokenItem</defName>
+    <graphicData>
+      <texPath>Things/RimTestBridgeFixture/DoesNotExist</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases><MarketValue>1</MarketValue></statBases>
+  </ThingDef>
+</Defs>

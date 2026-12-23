@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <packageId>SolarWeb.RimTestBridge.BrokenFixture</packageId>
+  <name>RimTestBridge Broken Fixture</name>
+  <author>RimTestBridge tests</author>
+  <description>Deliberately broken mod used by RimTestBridge's live tests of `rimbridge check` and `rimbridge bisect`. Never ship or enable this.</description>
+  <supportedVersions><li>1.7</li></supportedVersions>
+</ModMetaData>
