@@ -76,7 +76,7 @@ internal static class GameStateCommands
             };
         }, MapIndex);
 
-        registry.Register("game.isolation", "Turns off sources of randomness for tests: storyteller, incidents (all), raids, disease, pregnancy, weather (changes), wildlife (spawning). Omitted switches are unchanged; reset=true restores vanilla. Explicit incident.fire still works.", ctx =>
+        registry.Register("game.isolation", "Turns off sources of randomness for tests: storyteller, incidents (all), raids, disease, pregnancy, breakdowns, weather (changes), wildlife (spawning). Omitted switches are unchanged; reset=true restores vanilla. Explicit incident.fire still works.", ctx =>
         {
             if (ctx.GetBool("reset", false)) GameIsolation.Reset();
             if (ctx.Has("storyteller")) GameIsolation.StorytellerEnabled = ctx.GetBool("storyteller");
@@ -84,6 +84,7 @@ internal static class GameStateCommands
             if (ctx.Has("raids")) GameIsolation.RaidsEnabled = ctx.GetBool("raids");
             if (ctx.Has("disease")) GameIsolation.DiseaseEnabled = ctx.GetBool("disease");
             if (ctx.Has("pregnancy")) GameIsolation.PregnancyEnabled = ctx.GetBool("pregnancy");
+            if (ctx.Has("breakdowns")) GameIsolation.BreakdownsEnabled = ctx.GetBool("breakdowns");
             if (ctx.Has("weather")) GameIsolation.WeatherChangesEnabled = ctx.GetBool("weather");
             if (ctx.Has("wildlife")) GameIsolation.WildlifeEnabled = ctx.GetBool("wildlife");
             if (ctx.Has("autosave")) GameIsolation.AutosaveEnabled = ctx.GetBool("autosave");
@@ -91,11 +92,11 @@ internal static class GameStateCommands
             {
                 GameIsolation.StorytellerEnabled = GameIsolation.AllIncidentsEnabled = GameIsolation.RaidsEnabled =
                     GameIsolation.DiseaseEnabled = GameIsolation.WeatherChangesEnabled = GameIsolation.WildlifeEnabled =
-                    GameIsolation.PregnancyEnabled = false;
+                    GameIsolation.PregnancyEnabled = GameIsolation.BreakdownsEnabled = false;
             }
             return GameIsolation.State();
         }, Bool("storyteller", "Storyteller ticks."), Bool("incidents", "Any incident firing."), Bool("raids", "ThreatBig/ThreatSmall incidents."),
-           Bool("disease", "Disease incidents."), Bool("pregnancy", "Pawns generated pregnant and lovin' conceiving (Biotech)."), Bool("weather", "Weather changes."), Bool("wildlife", "Wild animal spawning."), Bool("autosave", "Vanilla autosaves (default off when launched with -testbridge)."),
+           Bool("disease", "Disease incidents."), Bool("pregnancy", "Pawns generated pregnant and lovin' conceiving (Biotech)."), Bool("breakdowns", "Random component breakdowns."), Bool("weather", "Weather changes."), Bool("wildlife", "Wild animal spawning."), Bool("autosave", "Vanilla autosaves (default off when launched with -testbridge)."),
            Bool("all", "false turns every source off."), Bool("reset", "Restore vanilla (everything on) first."));
 
         registry.Register("game.seed", "Seeds Verse.Rand so following random draws are reproducible (main-thread Rand only).", ctx =>

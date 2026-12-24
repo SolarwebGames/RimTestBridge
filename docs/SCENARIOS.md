@@ -15,7 +15,7 @@ rimbridge scenario Scenarios/heated-lab.yaml
 
 ```yaml
 seed: 42                 # game.seed
-isolation: true          # game.isolation: no storyteller, raids, weather changes, wildlife or disease
+isolation: true          # game.isolation: no storyteller, raids, weather changes, wildlife, disease or breakdowns
 weather: Clear           # weather.set
 research: all            # research.unlock: "all" or a list of defNames
 conditions:              # condition.start

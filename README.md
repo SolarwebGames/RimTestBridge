@@ -86,7 +86,7 @@ Every command lists its parameters in `bridge.commands` / `sys.listCommands`. Co
 |---|---|
 | Connection (answered off the main thread) | `bridge.health`, `bridge.hello`, `bridge.commands` |
 | System and game | `sys.ping`, `sys.status`, `sys.listCommands`, `sys.shutdown`, `game.quickTest` / `game.newGame` (scenario, seed, biome, storyteller, difficulty, mapSize), `game.loadSave`, `game.save`, `game.listSaves`, `game.mainMenu`, `game.waitIdle`, `game.mods` |
-| Isolation and state | `game.isolation` (storyteller, incidents, raids, disease, weather, wildlife), `game.seed`, `game.snapshot`, `game.snapshots`, `game.restore`, `game.roundTrip`, `world.wildlife` |
+| Isolation and state | `game.isolation` (storyteller, incidents, raids, disease, breakdowns, weather, wildlife), `game.seed`, `game.snapshot`, `game.snapshots`, `game.restore`, `game.roundTrip`, `world.wildlife` |
 | Time and performance | `time.getState`, `time.setSpeed`, `time.pause`, `time.unpause`, `time.stepTicks`, `time.waitTicks`, `time.stepUntil`, `perf.measure`, `perf.patches`, `perf.tickBreakdown` (ms per tick by MapComponent, GameComponent, comp and thing type, and by mod) |
 | Sampling | `sample.start` (run a query every N ticks and stream the value on the `sample` topic), `sample.stop`, `sample.list` |
 | Watch | `watch.configure`, `watch.events` |

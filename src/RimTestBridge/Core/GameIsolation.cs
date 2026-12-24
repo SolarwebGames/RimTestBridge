@@ -24,6 +24,12 @@ public static class GameIsolation
     public static bool PregnancyEnabled = true;
 
     /// <summary>
+    /// Random component breakdowns. A machine lost partway through a run of several days stops a rig that
+    /// has nobody to repair it.
+    /// </summary>
+    public static bool BreakdownsEnabled = true;
+
+    /// <summary>
     /// Vanilla autosaves. Off by default when the game was launched for testing (-testbridge): an
     /// autosave is a synchronous long event that waits for its window to be painted, and a game window
     /// that is not repainting (minimised, or behind others during a long run) never paints it. The
@@ -67,6 +73,7 @@ public static class GameIsolation
         raids = RaidsEnabled,
         disease = DiseaseEnabled,
         pregnancy = PregnancyEnabled,
+        breakdowns = BreakdownsEnabled,
         weather = WeatherChangesEnabled,
         wildlife = WildlifeEnabled,
         autosave = AutosaveEnabled,
@@ -75,7 +82,7 @@ public static class GameIsolation
 
     public static void Reset()
     {
-        StorytellerEnabled = RaidsEnabled = DiseaseEnabled = WeatherChangesEnabled = AllIncidentsEnabled = PregnancyEnabled = true;
+        StorytellerEnabled = RaidsEnabled = DiseaseEnabled = WeatherChangesEnabled = AllIncidentsEnabled = PregnancyEnabled = BreakdownsEnabled = true;
         WildlifeEnabled = true;
         autosaveOverride = null;
         SuppressedIncidents = 0;
@@ -91,6 +98,8 @@ public static class GameIsolation
             prefix: new HarmonyMethod(typeof(GameIsolation), nameof(WeatherDeciderTick_Prefix)));
         harmony.Patch(AccessTools.Method(typeof(Autosaver), nameof(Autosaver.AutosaverTick)),
             prefix: new HarmonyMethod(typeof(GameIsolation), nameof(AutosaverTick_Prefix)));
+        harmony.Patch(AccessTools.Method(typeof(CompBreakdownable), nameof(CompBreakdownable.CheckForBreakdown)),
+            prefix: new HarmonyMethod(typeof(GameIsolation), nameof(CheckForBreakdown_Prefix)));
         // Both pregnancy rolls go through these chances: pawn generation (PregnancyChanceForPawn) and lovin'
         // (PregnancyChanceForPartners). Embryo implants and other deliberate pregnancies are untouched.
         harmony.Patch(AccessTools.Method(typeof(PregnancyUtility), nameof(PregnancyUtility.PregnancyChanceForPawn)),
@@ -103,6 +112,8 @@ public static class GameIsolation
     {
         if (!PregnancyEnabled) __result = 0f;
     }
+
+    private static bool CheckForBreakdown_Prefix() => BreakdownsEnabled;
 
     private static bool AutosaverTick_Prefix() => AutosaveEnabled;
 
